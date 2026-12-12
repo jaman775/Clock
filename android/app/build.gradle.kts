@@ -51,6 +51,12 @@ android {
         }
     }
 
+    dependenciesInfo {
+        // Dependency metadata is not needed in APKs (smaller, more private). Keep it in AABs for Play.
+        includeInApk = false
+        includeInBundle = true
+    }
+
     buildTypes {
         release {
             signingConfig = if (hasReleaseKeystore) {

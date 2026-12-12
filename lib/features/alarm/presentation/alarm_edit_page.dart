@@ -61,10 +61,12 @@ class _AlarmEditPageState extends State<AlarmEditPage> {
         child: child!,
       ),
     );
-    if (t != null) setState(() {
-      _hour = t.hour;
-      _minute = t.minute;
-    });
+    if (t != null) {
+      setState(() {
+        _hour = t.hour;
+        _minute = t.minute;
+      });
+    }
   }
 
   Future<void> _setMode(DismissMode mode) async {

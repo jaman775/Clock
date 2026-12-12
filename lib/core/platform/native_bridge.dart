@@ -1,5 +1,3 @@
-import 'dart:typed_data';
-
 import 'package:flutter/services.dart';
 
 import '../constants/app_constants.dart';
@@ -11,11 +9,15 @@ class AppPermissions {
     required this.notifications,
     required this.exactAlarm,
     required this.fullScreenIntent,
+    this.batteryUnrestricted = true,
   });
 
   final bool notifications;
   final bool exactAlarm;
   final bool fullScreenIntent;
+
+  /// True when Clock is exempt from battery optimisation.
+  final bool batteryUnrestricted;
 
   static const AppPermissions unknown = AppPermissions(
     notifications: true,
@@ -52,6 +54,7 @@ class NativeBridge {
       notifications: m['notifications'] == true,
       exactAlarm: m['exactAlarm'] == true,
       fullScreenIntent: m['fullScreenIntent'] == true,
+      batteryUnrestricted: m['batteryUnrestricted'] == true,
     );
   }
 

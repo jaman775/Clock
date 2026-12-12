@@ -42,7 +42,7 @@ _None yet. After the first successful build, add images to `docs/screenshots/` a
 ## Setup and build
 ```bash
 flutter pub get
-flutter analyze
+flutter analyze --no-fatal-infos
 flutter test
 (cd android && ./gradlew :app:testDebugUnitTest)   # Kotlin unit tests
 
@@ -117,6 +117,11 @@ device (e.g. restored data) a QR alarm offers a plain stop instead of trapping y
 | `SCHEDULE_EXACT_ALARM` (API 31-32) / `USE_EXACT_ALARM` (33+) | Exact timer and reminder delivery. |
 | `CAMERA` | Scan the QR code (asked only when scanning). |
 
+## Known tooling note
+Recent Flutter stable releases mark `package:flutter/material.dart` as deprecated in favour of the
+`material_ui` package. This only produces `info` messages (CI runs `flutter analyze --no-fatal-infos`);
+migrating the imports is a planned follow-up once the new package API is verified on a real build.
+
 ## Known Android limitations
 - Force-stopping the app, powering off, or some manufacturers' aggressive battery managers can
   prevent alarms. Clock cannot prevent this; exclude it from battery optimisation if alarms are late.
@@ -133,13 +138,16 @@ device (e.g. restored data) a QR alarm offers a plain stop instead of trapping y
 - `.github/workflows/flutter-android.yml` (push/PR to `main`, manual): Java 17, stable Flutter,
   `pub get`, `analyze`, `test`, Kotlin unit tests, release APK, per-ABI APKs and AAB, uploads
   artifacts and writes a size table to the job summary. Fails on any error.
-- `.github/workflows/release.yml` (tag `v*.*.*`): same checks, builds with `--build-name` from the
+- `.github/workflows/release.yml` (tag `v*`, or manual run with a tag name): same checks, builds with `--build-name` from the
   tag, attaches APKs and AAB to a GitHub Release.
 
 ### Creating a release
+Either push a tag:
 ```bash
 git tag v1.0.0 && git push origin v1.0.0
 ```
+or open **Actions -> Release -> Run workflow** and type a tag such as `v1.0.0`.
+
 
 ### Signing with GitHub Secrets
 Create a keystore once and keep it safe (never commit it):
@@ -166,6 +174,10 @@ CI job summary prints real sizes after each build. Record them here once known.
       change, locked-screen ringing, Normal / Typing / QR dismissal, wrong QR keeps ringing,
       QR replacement invalidates old code, snooze, timer completion with app closed, bedtime
       reminder, widgets, exact-alarm and full-screen-intent permission flows
+
+## Acknowledgements
+The open-source [Chrono](https://github.com/vicolo-dev/chrono) clock app (GPL-3.0) was used as a
+reference for build/CI practice and OEM-boot handling. No Chrono source code is copied into this project.
 
 ## License
 GPL-3.0-or-later. See [LICENSE](LICENSE). Clock comes with ABSOLUTELY NO WARRANTY.

@@ -71,12 +71,15 @@ class _PermissionsPageState extends State<PermissionsPage> with WidgetsBindingOb
         _row('Exact alarms',
             'Lets timers finish on time. Alarms use the system alarm clock API and do not need this.',
             p?.exactAlarm, 'exactAlarm'),
+        _row('Unrestricted battery use',
+            'Stops phone makers from putting Clock to sleep. Recommended on Oppo, Realme, Xiaomi, Samsung and similar phones.',
+            p?.batteryUnrestricted, 'battery'),
         const Padding(
           padding: EdgeInsets.all(16),
           child: Text(
-            'Camera access is requested only when you scan a QR code. Some phone makers add '
-            'battery optimisations that can delay apps; if alarms are late, exclude Clock from '
-            'battery optimisation in system settings.',
+            'Camera access is requested only when you scan a QR code. Some phone makers also '
+            'have an "auto-start" or "app launch" page in system settings; if alarms are late or '
+            'missing after a reboot, allow Clock there too.',
           ),
         ),
       ]),

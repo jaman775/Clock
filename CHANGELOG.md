@@ -21,6 +21,10 @@ All notable changes to this project are documented here. The format follows
   architecture, QR management, permissions.
 - GitHub Actions CI and tag-triggered release workflow.
 
+### Also
+- OEM fast-boot receivers, battery-optimisation shortcut, APK dependency metadata disabled,
+  manually runnable release workflow.
+
 ### Known status
 - Source was written without access to a Flutter/Android toolchain. It has not yet been
   compiled or run on a device; first CI run is the first verification.

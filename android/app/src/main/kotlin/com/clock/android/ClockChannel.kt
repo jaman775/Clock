@@ -11,6 +11,7 @@ import android.graphics.BitmapFactory
 import android.media.RingtoneManager
 import android.net.Uri
 import android.os.Build
+import android.os.PowerManager
 import android.provider.MediaStore
 import android.provider.Settings
 import android.util.Log
@@ -112,6 +113,7 @@ class ClockChannel(
             "notifications" to NotificationManagerCompat.from(ctx).areNotificationsEnabled(),
             "exactAlarm" to am.canScheduleExactAlarms(),
             "fullScreenIntent" to (if (Build.VERSION.SDK_INT >= 34) nm.canUseFullScreenIntent() else true),
+            "batteryUnrestricted" to ctx.getSystemService(PowerManager::class.java).isIgnoringBatteryOptimizations(ctx.packageName),
         )
     }
 
@@ -127,6 +129,7 @@ class ClockChannel(
         val pkg = Uri.parse("package:${ctx.packageName}")
         val intent = when {
             kind == "exactAlarm" -> Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, pkg)
+            kind == "battery" -> Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS, pkg)
             kind == "fullScreenIntent" && Build.VERSION.SDK_INT >= 34 ->
                 Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT, pkg)
             kind == "notifications" -> Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
