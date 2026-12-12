@@ -1,0 +1,6 @@
+<resources>
+    <color name="clock_bg">#101418</color>
+    <color name="ic_launcher_background">#1B2A41</color>
+    <color name="widget_text">#E2E2E9</color>
+    <color name="widget_text_secondary">#A9ABB5</color>
+</resources>
