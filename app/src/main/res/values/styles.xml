@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Framework Material themes: follow the system accent colour (Material You) with no library. -->
+    <style name="Theme.Clock.Dark" parent="@android:style/Theme.DeviceDefault.NoActionBar" />
+    <style name="Theme.Clock.Light" parent="@android:style/Theme.DeviceDefault.Light.NoActionBar" />
+</resources>
