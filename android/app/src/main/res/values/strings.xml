@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Clock</string>
+    <string name="channel_alarm">Alarms</string>
+    <string name="channel_alarm_desc">Ringing alarms</string>
+    <string name="channel_timer">Timers</string>
+    <string name="channel_timer_desc">Timer completion</string>
+    <string name="channel_bedtime">Bedtime reminders</string>
+    <string name="channel_bedtime_desc">Reminders to wind down before bed</string>
+    <string name="alarm_default_title">Alarm</string>
+    <string name="action_snooze">Snooze</string>
+    <string name="action_stop">Stop</string>
+    <string name="action_dismiss">Dismiss</string>
+    <string name="alarm_challenge_hint">Solve the challenge to stop this alarm</string>
+    <string name="timer_done">Timer finished</string>
+    <string name="widget_clock_description">Clock and next alarm</string>
+</resources>
