@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 
+import '../../core/l10n/app_strings.dart';
+
 /// QR challenge used while an alarm rings. It opens the native scanner (CameraX + ZXing with a
 /// flashlight button). A wrong code only shows a message and reopens the scanner; the alarm keeps
 /// ringing because sound/vibration belong to the native service. [onSolved] fires only when

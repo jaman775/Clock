@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 
 import '../../app/app_services.dart';
+import '../../core/l10n/app_strings.dart';
 import '../../core/platform/native_bridge.dart';
 import '../../core/utilities/time_format.dart';
 import 'qr_credential_repository.dart';
@@ -118,11 +119,16 @@ class _QrCredentialPageState extends State<QrCredentialPage> {
                 const SizedBox(height: 16),
                 Wrap(spacing: 8, runSpacing: 8, alignment: WrapAlignment.center, children: [
                   OutlinedButton.icon(
-                    onPressed: () => _action('save', (png) async {
-                      final ok = await bridge.saveImage(Uint8List.fromList(png), 'clock-qr.png');
-                      if (mounted) _snack(context.tr(ok ? 'Saved to Pictures/Clock.' : 'Could not save the image.'));
-                      return null;
-                    }),
+                    onPressed: () {
+                      // Translate before the async gap so no BuildContext is used after it.
+                      final saved = context.tr('Saved to Pictures/Clock.');
+                      final failed = context.tr('Could not save the image.');
+                      _action('save', (png) async {
+                        final ok = await bridge.saveImage(Uint8List.fromList(png), 'clock-qr.png');
+                        if (mounted) _snack(ok ? saved : failed);
+                        return null;
+                      });
+                    },
                     icon: const Icon(Icons.save_alt),
                     label: Text(context.tr('Save')),
                   ),
