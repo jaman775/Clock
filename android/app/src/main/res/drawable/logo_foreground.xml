@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Logo: dial + hands + two amber "ring" arcs, kept inside the adaptive-icon safe zone. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <group android:pivotX="54" android:pivotY="54" android:scaleX="0.9" android:scaleY="0.9">
+        <path android:strokeColor="#FFFFB020" android:strokeWidth="4.5" android:strokeLineCap="round"
+            android:pathData="M35.6,27.8 A32,32 0 0 0 25,40.5 M72.4,27.8 A32,32 0 0 1 83,40.5" />
+        <path android:strokeColor="#FFFFFFFF" android:strokeWidth="6.5"
+            android:pathData="M54,56m-21,0a21,21 0,1 1,42 0a21,21 0,1 1,-42 0" />
+        <path android:strokeColor="#FFFFFFFF" android:strokeWidth="5" android:strokeLineCap="round"
+            android:pathData="M54,56 V43.5 M54,56 L62.5,61" />
+        <path android:fillColor="#FFFFB020"
+            android:pathData="M54,55.6m-3.6,0a3.6,3.6 0,1 1,7.2 0a3.6,3.6 0,1 1,-7.2 0" />
+    </group>
+</vector>
