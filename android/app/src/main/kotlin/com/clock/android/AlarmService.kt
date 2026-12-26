@@ -104,6 +104,17 @@ class AlarmService : Service() {
             .newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "clock:alarm")
             .apply { acquire(CHALLENGE_TIMEOUT_MS + 60_000) }
 
+        // Allowed only while the app is on screen; otherwise the full-screen notification does it.
+        try {
+            startActivity(
+                Intent(this, AlarmActivity::class.java)
+                    .putExtra(AlarmScheduler.EXTRA_ALARM_ID, id)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            )
+        } catch (e: Exception) {
+            Log.w(TAG, "Cannot open the ringing screen", e)
+        }
+
         startSound(alarm)
         if (alarm.vibrate) startVibration()
 

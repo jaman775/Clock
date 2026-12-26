@@ -21,6 +21,19 @@ class MainActivity : FlutterActivity() {
         channel = ClockChannel(applicationContext, this, flutterEngine.dartExecutor.binaryMessenger)
     }
 
+    /** Opening the app while an alarm rings always leads to the Stop screen. */
+    override fun onResume() {
+        super.onResume()
+        val id = AlarmService.ringingAlarmId
+        if (id != -1) {
+            startActivity(
+                Intent(this, AlarmActivity::class.java)
+                    .putExtra(AlarmScheduler.EXTRA_ALARM_ID, id)
+                    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            )
+        }
+    }
+
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         launchTab = intent.getIntExtra("tab", 0)
