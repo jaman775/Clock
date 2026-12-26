@@ -84,7 +84,6 @@ jobs:
           mkdir -p dist
           V="${{ steps.version.outputs.tag }}"
           cp build/app/outputs/flutter-apk/app-arm64-v8a-release.apk "dist/clock-${V}-arm64-v8a.apk"
-          cp build/app/outputs/flutter-apk/app-armeabi-v7a-release.apk "dist/clock-${V}-armeabi-v7a.apk"
           cp build/app/outputs/bundle/release/app-release.aab "dist/clock-${V}.aab"
           ls -l dist
 
@@ -93,7 +92,7 @@ jobs:
           {
             echo "Clock ${{ steps.version.outputs.tag }}"
             echo
-            echo "**Which file to install:** on almost every modern phone use \`-arm64-v8a.apk\` (smallest). Use \`-armeabi-v7a.apk\` only for old 32-bit phones. The \`.aab\` is only for Google Play."
+            echo "**Which file to install:** use \`-arm64-v8a.apk\` (Android 12+ phones are 64-bit). The \`.aab\` is only for Google Play."
             echo
             echo "| File | Size |"
             echo "|---|---|"
